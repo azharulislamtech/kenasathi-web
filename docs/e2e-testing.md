@@ -88,3 +88,20 @@ Each rule from the redesign plan (R11.2) and the test that proves it. All of the
 | (গ) Tap targets at least 44px | `accessibility.spec.ts` measures buttons, fields and stand-alone links (links inside a sentence are exempt, as WCAG 2.5.8 allows) |
 | (গ) Everything works with the keyboard alone | `accessibility.spec.ts`: "মূল লেখায় যান" skip link, Tab to a product's buy button with a visible focus ring, Enter adds it to the cart |
 | (গ) Bangla `alt_text` on product images | The admin enters it per image (product guideline, common §৬). axe fails any image that has no alt text |
+
+## R11.1 storefront behaviour: where each check lives
+
+Each item from the redesign plan (R11.1) and the test that proves it. All of them run in `npm run test:e2e:production`. Isolated-only tests change the disposable fixture database and restore it afterwards.
+
+| Item | Checked by |
+|---|---|
+| Both section menus (Kids & Baby, সংসারের সমাধান), each shown only with a real product | `header-footer.spec.ts` (no section link on the seed; Kids & Baby appears with a Kids product and opens `/kids`), `storefront-coverage.spec.ts` (সংসারের সমাধান appears with a Home product, in header and footer, and lists it) |
+| Filters | `storefront-categories.spec.ts` (availability, Kids age, sorting, empty filter with a clear link, phone filter button), `kids-page.spec.ts` (age and learning-goal filters), `storefront-coverage.spec.ts` (the `/products` price filter keeps only matching prices and leaves out coming soon) |
+| Search | `search.spec.ts` (Bangla and English words, problem and learning-goal words, hidden products never, coming-soon badge kept, no match gives a Bangla message and popular products) |
+| The four state badges and buttons | `storefront-states.spec.ts` (in stock, stock ended, coming soon and never stocked on the list, product page, JSON-LD and cart; a coming-soon page has only "আগ্রহ জানান") |
+| Coming-soon form, including the same number twice | `interest-and-retention.spec.ts` (exact notice, Bangla errors with values kept, thank-you, the same number again gives the same thank-you and one stored row) |
+| Checkout blocks items that are not in stock | `checkout-bangla.spec.ts` (a product that goes unavailable mid-checkout gets a Bangla stock message), `storefront-coverage.spec.ts` (a cart holding a coming-soon product cannot be submitted), `storefront-states.spec.ts` and `storefront-cutover.spec.ts` (stock-ended and dummy items in a cart are flagged) |
+| "উপহার হিসেবে পাঠান" tick | `gift-checkbox.spec.ts` (free, stored as the fixed note line, totals unchanged, flag in admin) |
+| Bangla checkout and error messages | `checkout-bangla.spec.ts` (Bangla copy at 390px, dropped connection, product gone mid-checkout, empty cart) |
+| Old category links redirect | `production-readiness.spec.ts` (all five legacy URLs answer 301 to the right place), `storefront-cutover.spec.ts` (after the real V12 file) |
+| Hidden product pages | `storefront-states.spec.ts` (a hidden real product shows "এখন পাওয়া যাচ্ছে না", `noindex`, no Product JSON-LD and in-stock alternatives), `storefront-cutover.spec.ts` (a never-stocked dummy is a plain 404) |
