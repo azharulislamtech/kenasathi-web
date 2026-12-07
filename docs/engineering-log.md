@@ -2,6 +2,23 @@
 
 Append meaningful changes here. Keep newest entries at the top.
 
+## 2026-12-07: Product Thumbnail Fix (Image Quota 402) Deployment
+
+- The owner reported that some images were missing on `/products/wooden-letter-spelling-game-100-pcs`. Every gallery thumbnail request to `/_next/image?...&w=128` returned **402**, because the Vercel plan's monthly image-optimization quota was used up. Only the already-cached main image (w=640) still showed. The Supabase Storage originals returned 200.
+- #67, which uses `ProductVisual`:
+  - 24a976e renders product photos with `unoptimized`, so they load straight from Supabase Storage. The large image is `eager` and the others are `lazy`. The new e2e test `tests/e2e/product-images.spec.ts` checks that no product image goes through `/_next/image` and that every gallery image loads.
+  - 7e4c650 runs `npm audit fix` (lockfile only) for a new critical cross-spawn advisory: 7.0.6 → 7.1.2 (an eslint dependency), plus minimatch 11.0.9 → 11.0.10.
+- Verification:
+  - Local runs: unit 65/65, db 58/58, e2e 58/58, build, audit 0.
+  - CI `verify` was green, and #67 merged as `4100c63` on the owner's OK ("CI সবুজ হলে deploy করো").
+- Deployed `4100c63` from a clean checkout with `--skip-domain` as `dpl_8EF7PEqH3AAh4j9AEXVm8LFjs6tB` (https://ecommerce-mvp-prototype-7azb4nlr3-azadbasis-4964s-projects.vercel.app), then promoted. Checks on staging and on live:
+  - verify-live-release passed 17 checks, with 4 coming-soon products.
+  - On the product page, all 7 `img.product-image` sources point at Supabase Storage and none at `/_next/image`. All return 200 `image/png`, 116–913 KB.
+  - In a browser on https://kenasathi.com, all 6 gallery images finished loading (`naturalWidth` 800/1080), and the 5 thumbnails are visible.
+  - `/api/cron/retention` returns 401.
+- Trade-off: photos are now served at upload size. New product photos should be uploaded at about 1200px wide as WebP or JPEG.
+- Rollback target: `dpl_BncKTdyC5Z8cxS2mtRLkfKXSkXJx`. No database change.
+
 ## 2026-11-20: Next.js 16.4.6 Security Update Deployment
 
 - On 2026-11-17 a new high `picomatch` advisory turned `npm audit --audit-level=high` red on main and every PR. By 2026-11-20 it no longer reported, and PR #64's CI went green on re-run.
