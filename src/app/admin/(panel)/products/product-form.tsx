@@ -7,6 +7,7 @@ import {
   createProductAction,
   deleteProductImageAction,
   updateProductAction,
+  updateProductImageAltAction,
   type ProductFormState
 } from "@/app/actions";
 import type { AdminProduct } from "@/lib/supabase/admin-catalog";
@@ -15,6 +16,7 @@ import { catalogReadiness } from "@/lib/catalog-readiness";
 import { groupCategoryOptions } from "@/lib/admin/product-fields";
 import type { GuidelineSection, ListingDraft } from "@/lib/admin/listing-guidelines";
 import { ListingGuide } from "./listing-guide";
+import { IMAGE_ALT_MAX } from "@/lib/admin/image-alt";
 
 const initialState: ProductFormState = {
   status: "idle",
@@ -62,6 +64,20 @@ function SubmitButton({ children, disabled = false, intent, variant = "primary" 
       value={intent}
     >
       {pending ? "Saving..." : children}
+    </button>
+  );
+}
+
+function SaveAltButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      className="focus-ring justify-self-start rounded-md border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+      disabled={pending}
+      type="submit"
+    >
+      {pending ? "Saving" : "Save description"}
     </button>
   );
 }
@@ -449,6 +465,22 @@ export function ProductForm({ categories, error, mode, notice, product }: Produc
                     <DeleteImageButton />
                   </form>
                 </div>
+                <form action={updateProductImageAltAction} className="mt-3 grid gap-2">
+                  <input name="product_id" type="hidden" value={product.id} />
+                  <input name="image_id" type="hidden" value={image.id} />
+                  <label className="text-xs font-semibold text-slate-700" htmlFor={`alt-${image.id}`}>
+                    Image description (alt text)
+                  </label>
+                  <input
+                    className="focus-ring rounded-md border border-slate-300 px-3 py-2 text-sm"
+                    defaultValue={image.alt_text ?? ""}
+                    id={`alt-${image.id}`}
+                    maxLength={IMAGE_ALT_MAX}
+                    name="alt_text"
+                    placeholder={product.name}
+                  />
+                  <SaveAltButton />
+                </form>
               </article>
             ))}
           </div>
