@@ -927,3 +927,17 @@ Notes:
   - The 5 #5 images now carry their own Bangla descriptions, set through the new admin field.
 - Same day, admin-only content change on #5 (no deploy): size facts split so they show in the product-info box, "4 empty containers only" limitation, weight marked estimated, image 1 re-cropped and the size card moved to second.
 - Rollback target: `dpl_8EF7PEqH3AAh4j9AEXVm8LFjs6tB`. No database change.
+
+## 2026-12-18: /products Bangla Labels Deployment
+
+- #72 translates the last English store UI on `/products` to Bangla, reusing the category page's words. The title and heading are now "সব পণ্য". The labels are ক্যাটাগরি, দাম and সাজান, and the button is ফিল্টার দেখুন. The meta description now names the two current sections instead of electronics and fashion. The phone filter toggle says "বন্ধ করুন" when open.
+- Verification: full pass on a clean checkout of 4e9c70c:
+  - unit 68/68, db 58/58, e2e 61 passed;
+  - lint, typecheck, build and audit all clean;
+  - the built CSS contains the `group-open` rules.
+- The owner OK'd it in this session, and it merged as `916980d` after green CI.
+- Deployed `916980d` with `--skip-domain` (https://ecommerce-mvp-prototype-kqo52bifk-azadbasis-4964s-projects.vercel.app), then promoted as `dpl_5dmhELqyHY9Zphemo5eDdf5G8kCY`. Checked on staging and live:
+  - verify-live-release passed 20 checks.
+  - The live `/products` page has no English filter labels, and its title is "সব পণ্য | Kena Sathi".
+  - At 375px the toggle shows "খুলুন" when closed and "বন্ধ করুন" when open, with no horizontal overflow.
+- Rollback target: `dpl_FxApvz1yWPPpbn9FvMQeg1S6nuyN`. No database change.
