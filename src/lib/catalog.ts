@@ -18,6 +18,7 @@ import { hasSupabasePublicConfig } from "@/lib/supabase/server";
 import { getUnavailableProduct as getSupabaseUnavailableProduct } from "@/lib/supabase/catalog";
 import { STATE_RANK, storefrontState } from "@/lib/storefront-state";
 import { searchProducts } from "@/lib/search";
+import { resolveCategoryFilter } from "@/lib/category-filter";
 import type { CategoryRow } from "@/lib/supabase/database.types";
 
 // R5.1: section and parent let a category page show its sub-categories and filters.
@@ -210,11 +211,14 @@ export async function getStoreCategories(): Promise<StoreCategory[]> {
 export async function getStoreProducts(filters: CatalogFilters = {}) {
   if (!hasSupabasePublicConfig()) {
     requireCatalogConfig();
-    return applyFilters(mockProducts, filters);
+    return applyFilters(mockProducts, resolveCategoryFilter(filters, mockCategories));
   }
 
-  const products = await getSupabaseProducts();
-  return applyFilters(products.map(mapProduct).filter((product): product is Product => product !== null), filters);
+  const [products, resolved] = await Promise.all([
+    getSupabaseProducts(),
+    filters.category ? getStoreCategories().then((categories) => resolveCategoryFilter(filters, categories)) : filters
+  ]);
+  return applyFilters(products.map(mapProduct).filter((product): product is Product => product !== null), resolved);
 }
 
 export type StoreNav = {

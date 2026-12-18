@@ -27,6 +27,7 @@ import { composeOrderNote } from "@/lib/gift";
 import { BROADCAST_REMINDER, CURRENT_CONSENT_VERSION, WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import { buildOrderAlert } from "@/lib/notifications/order-alert";
 import { getSiteUrl } from "@/lib/site";
+import { parseImageAlt } from "@/lib/admin/image-alt";
 import { createSupabaseAuthServerClient, requireAdmin } from "@/lib/supabase/auth";
 import { createSupabaseServiceClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/database.types";
@@ -1236,6 +1237,40 @@ export async function deleteProductImageAction(formData: FormData) {
 
   revalidatePath("/admin/products");
   redirect(`/admin/products/${productId}/edit?notice=${encodeURIComponent("Product image removed.")}`);
+}
+
+export async function updateProductImageAltAction(formData: FormData) {
+  await requireAdmin();
+
+  const productId = getText(formData, "product_id");
+  const imageId = getText(formData, "image_id");
+  const back = (type: "notice" | "error", message: string): never =>
+    redirect(`/admin/products/${productId}/edit?${type}=${encodeURIComponent(message)}`);
+
+  if (!productId || !imageId) {
+    back("error", "Invalid image update request.");
+  }
+
+  const alt = parseImageAlt(formData.get("alt_text"));
+  if ("error" in alt) {
+    back("error", alt.error);
+  }
+
+  const supabase = await createSupabaseAuthServerClient();
+  const { data: product } = await supabase.from("products").select("slug").eq("id", productId).maybeSingle();
+  const { data: updated, error } = await supabase
+    .from("product_images")
+    .update({ alt_text: "value" in alt ? alt.value : null })
+    .eq("id", imageId)
+    .eq("product_id", productId)
+    .select("id");
+
+  if (error || !updated?.length) {
+    back("error", `Could not save the image description${error ? `: ${error.message}` : "."}`);
+  }
+
+  revalidateProductPaths(product?.slug);
+  back("notice", "Image description saved.");
 }
 
 export async function deleteProductAction(formData: FormData) {
