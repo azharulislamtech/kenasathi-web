@@ -12,7 +12,7 @@ test.describe("storefront cart smoke", () => {
 
   test("adds an available product to cart and reaches checkout without creating an order", async ({ page }) => {
     await page.goto("/products");
-    await expect(page.getByRole("heading", { name: "Shop All Products" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "সব পণ্য", exact: true })).toBeVisible();
 
     const addButtons = page.getByTestId("add-to-cart-button");
     const buttonCount = await addButtons.count();

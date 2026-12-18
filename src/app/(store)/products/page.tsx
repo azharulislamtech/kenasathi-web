@@ -8,9 +8,9 @@ import { problemByTag } from "@/lib/problems";
 export const revalidate = 60;
 
 const listingMetadata = {
-  title: "Shop All Products",
+  title: "সব পণ্য",
   description:
-    "Browse the full Kena Sathi catalog: electronics, fashion, home, beauty, and accessories with cash on delivery across Bangladesh.",
+    "কেনা সাথীর সব পণ্য — Kids & Baby আর সংসারের সমাধান। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
   alternates: { canonical: "/products" }
 };
 
@@ -47,7 +47,7 @@ function FilterPanel({ categories, filters }: FilterPanelProps) {
       {filters.tag ? <input name="tag" type="hidden" value={filters.tag} /> : null}
       <div>
         <label className="text-sm font-semibold text-slate-950" htmlFor="category">
-          Category
+          ক্যাটাগরি
         </label>
         <select
           className="focus-ring mt-2 h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm"
@@ -55,7 +55,7 @@ function FilterPanel({ categories, filters }: FilterPanelProps) {
           id="category"
           name="category"
         >
-          <option value="">All categories</option>
+          <option value="">সব ক্যাটাগরি</option>
           {categories.map((category) => (
             <option key={category.slug} value={category.slug}>
               {category.name}
@@ -65,7 +65,7 @@ function FilterPanel({ categories, filters }: FilterPanelProps) {
       </div>
       <div>
         <label className="text-sm font-semibold text-slate-950" htmlFor="price">
-          Price range
+          দাম
         </label>
         <select
           className="focus-ring mt-2 h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm"
@@ -73,15 +73,15 @@ function FilterPanel({ categories, filters }: FilterPanelProps) {
           id="price"
           name="price"
         >
-          <option value="">Any price</option>
-          <option value="under-1500">Under ৳1,500</option>
-          <option value="1500-3000">৳1,500 to ৳3,000</option>
-          <option value="over-3000">Over ৳3,000</option>
+          <option value="">যেকোনো দাম</option>
+          <option value="under-1500">৳1,500-এর কম</option>
+          <option value="1500-3000">৳1,500 – ৳3,000</option>
+          <option value="over-3000">৳3,000-এর বেশি</option>
         </select>
       </div>
       <div>
         <label className="text-sm font-semibold text-slate-950" htmlFor="sort">
-          Sort by
+          সাজান
         </label>
         <select
           className="focus-ring mt-2 h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm"
@@ -89,14 +89,14 @@ function FilterPanel({ categories, filters }: FilterPanelProps) {
           id="sort"
           name="sort"
         >
-          <option value="latest">Latest</option>
-          <option value="offers">Offers first</option>
-          <option value="price-asc">Price low to high</option>
-          <option value="price-desc">Price high to low</option>
+          <option value="latest">প্রথমে স্টকে থাকা</option>
+          <option value="offers">প্রথমে ছাড়ের পণ্য</option>
+          <option value="price-asc">দাম: কম থেকে বেশি</option>
+          <option value="price-desc">দাম: বেশি থেকে কম</option>
         </select>
       </div>
       <button className="focus-ring min-h-11 w-full rounded-md bg-slate-950 px-4 text-sm font-semibold text-white hover:bg-blue-700">
-        Apply Filter
+        ফিল্টার দেখুন
       </button>
     </div>
   );
@@ -137,9 +137,9 @@ export default async function ProductListingPage({ searchParams }: ProductListin
     <section className="py-8 md:py-10">
       <div className="container-page">
         <SectionHeading
-          description="Browse focused products with simple filters that stay usable on small screens."
-          eyebrow="Products"
-          title="Shop All Products"
+          description="নাম বা সমস্যা লিখে খুঁজুন, অথবা ক্যাটাগরি আর দাম দিয়ে বাছাই করুন।"
+          eyebrow="পণ্য"
+          title="সব পণ্য"
         />
 
         {menuTitle ? (
@@ -175,13 +175,14 @@ export default async function ProductListingPage({ searchParams }: ProductListin
               />
             </label>
           </form>
-          <details className="rounded-lg border border-slate-200 bg-white p-3 lg:hidden">
+          <details className="group rounded-lg border border-slate-200 bg-white p-3 lg:hidden">
             <summary className="menu-summary flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-950">
               <span className="inline-flex items-center gap-2">
                 <FilterIcon className="h-4 w-4" />
-                Filter products
+                ফিল্টার
               </span>
-              <span className="text-slate-500">খুলুন</span>
+              <span className="text-slate-500 group-open:hidden">খুলুন</span>
+              <span className="hidden text-slate-500 group-open:inline">বন্ধ করুন</span>
             </summary>
             <form action="/products" className="mt-4 border-t border-slate-200 pt-4">
               <FilterPanel categories={categories} filters={filters} />
@@ -191,7 +192,7 @@ export default async function ProductListingPage({ searchParams }: ProductListin
 
         <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
           <aside className="hidden rounded-lg border border-slate-200 bg-white p-5 shadow-sm lg:block">
-            <h2 className="mb-4 text-base font-bold text-slate-950">Filters</h2>
+            <h2 className="mb-4 text-base font-bold text-slate-950">ফিল্টার</h2>
             <form action="/products">
               <FilterPanel categories={categories} filters={filters} />
             </form>
