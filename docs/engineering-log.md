@@ -915,3 +915,15 @@ Verification:
 Notes:
 
 - App UI still uses mock catalog/order data in most pages.
+
+## 2026-12-18: Category Filter and Image Alt Text Deployment
+
+- An outside review of the #5 listing (airtight container set) found that `/products?category=home-solutions` and `?category=kids-baby` showed 0 products, although the filter dropdown offers both. The filter matched only a product's own sub-category slug.
+- #70 makes a section root in the category filter filter by its section, the same rule the category page uses (`src/lib/category-filter.ts`). It also adds an "Image description (alt text)" field to each image on the admin edit page; until now every image's alt was the product name.
+- Verification: full pass on a clean checkout of a3937df (unit 68/68, db 58/58, e2e 61 passed, lint, typecheck, build, audit). The owner OK'd it in this session, and it merged as `3711123` after green CI.
+- Deployed `3711123` with `--skip-domain` as `dpl_FxApvz1yWPPpbn9FvMQeg1S6nuyN` (https://ecommerce-mvp-prototype-4ozy8f8qz-azadbasis-4964s-projects.vercel.app), then promoted. Checked on staging and live:
+  - verify-live-release passed 20 checks, with 5 coming-soon products.
+  - `/products?category=home-solutions` lists 1 product and `?category=kids-baby` lists 4. The sub-category filters still list 1 (`home-kitchen`) and 4 (`kids-education`).
+  - The 5 #5 images now carry their own Bangla descriptions, set through the new admin field.
+- Same day, admin-only content change on #5 (no deploy): size facts split so they show in the product-info box, "4 empty containers only" limitation, weight marked estimated, image 1 re-cropped and the size card moved to second.
+- Rollback target: `dpl_8EF7PEqH3AAh4j9AEXVm8LFjs6tB`. No database change.
