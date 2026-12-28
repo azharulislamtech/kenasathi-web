@@ -14,7 +14,7 @@ import { ProductReviewForm } from "@/components/modules/product-review-form";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ProductPrice, ProductStateBadges, ProductUnavailableNote } from "@/components/modules/product-state";
 import { formatMoney } from "@/lib/data";
-import { DHAKA_DELIVERY_CHARGE, OUTSIDE_DHAKA_DELIVERY_CHARGE } from "@/lib/delivery";
+import { DELIVERY_TIME_HOME, DELIVERY_TIME_OTHER, DHAKA_DELIVERY_CHARGE, HANDOVER_TIME, OUTSIDE_DHAKA_DELIVERY_CHARGE } from "@/lib/delivery";
 import { RETURN_POLICY_PATH, RETURN_WINDOW_LINE } from "@/lib/order-copy";
 import {
   getStoreProductBySlug,
@@ -206,7 +206,10 @@ export default async function ProductDetailsPage({ params }: ProductDetailsPageP
           <aside className="rounded-lg border border-slate-200 bg-slate-50 p-5">
             <h2 className="text-lg font-bold text-slate-950">ডেলিভারি ও রিটার্ন</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              ডেলিভারি চার্জ চেকআউটে যোগ হয়: ঢাকায় {formatMoney(DHAKA_DELIVERY_CHARGE)}, ঢাকার বাইরে {formatMoney(OUTSIDE_DHAKA_DELIVERY_CHARGE)}। কত দিনে পৌঁছাবে তা কুরিয়ারের এলাকার ওপর নির্ভর করে।
+              ডেলিভারি চার্জ চেকআউটে যোগ হয়: ঢাকায় {formatMoney(DHAKA_DELIVERY_CHARGE)}, ঢাকার বাইরে {formatMoney(OUTSIDE_DHAKA_DELIVERY_CHARGE)}।
+            </p>
+            <p className="mt-3 text-sm leading-6 text-slate-600" data-testid="product-delivery-time">
+              অর্ডার নিশ্চিত হওয়ার {HANDOVER_TIME} মধ্যে কুরিয়ারে দিই। তারপর ময়মনসিংহ জেলায় {DELIVERY_TIME_HOME}, ঢাকাসহ বাকি সব জেলায় {DELIVERY_TIME_OTHER}।
             </p>
             <p className="mt-3 text-sm leading-6 text-slate-600" data-testid="product-return-line">
               ক্যাশ অন ডেলিভারিতে পণ্য দেখে টাকা দিন। {RETURN_WINDOW_LINE}।{" "}

@@ -3,6 +3,12 @@ export const DHAKA_DELIVERY_CHARGE = 60;
 export const OUTSIDE_DHAKA_DELIVERY_CHARGE = 120;
 export const DEFAULT_DELIVERY_CHARGE = DHAKA_DELIVERY_CHARGE;
 
+// Parcels leave from Mymensingh (owner, 2026-12-28). The delivery times count from handover to
+// the courier. The terms and product pages both use these, so change a promise only here.
+export const HANDOVER_TIME = "৪৮ ঘণ্টার";
+export const DELIVERY_TIME_HOME = "সর্বোচ্চ ২ দিন";
+export const DELIVERY_TIME_OTHER = "সর্বোচ্চ ৩ দিন";
+
 export const districts = [
   "Bagerhat",
   "Bandarban",
